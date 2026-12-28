@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hospital Management System dashboard" />
+  <title>CarePoint | Hospital Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">✚</div>
+      <p class="eyebrow">CAREPOINT HOSPITAL</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your hospital workspace.</p>
+      <form id="loginForm">
+        <label>Email address</label><input id="email" type="email" placeholder="admin@hospital.com" required />
+        <label>Password</label><input id="password" type="password" placeholder="Enter password" required />
+        <button class="btn primary full" type="submit">Sign in to dashboard</button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <p class="login-hint">First time? Create an account using the API endpoint <code>/api/auth/register</code>.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark small">✚</span><span>CarePoint<small>HOSPITAL ADMIN</small></span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-link" data-page="patients"><span>♙</span> Patients</button>
+      <button class="nav-link" data-page="doctors"><span>⚕</span> Doctors</button>
+      <button class="nav-link" data-page="appointments"><span>▣</span> Appointments</button>
+      <button class="nav-link" data-page="billing"><span>＄</span> Billing</button>
+      <button class="nav-link" data-page="departments"><span>⌂</span> Departments</button>
+      <div class="sidebar-bottom"><div class="user-chip"><div class="avatar">A</div><div><b id="userName">Administrator</b><small>System admin</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div><p class="eyebrow">HOSPITAL MANAGEMENT</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="muted">System online</span><div class="avatar">A</div></div>
+      </header>
+      <div class="content">
+        <section id="overviewPage" class="page">
+          <div class="welcome-row"><div><h1>Good day, <span id="welcomeName">Admin</span> 👋</h1><p class="muted">Here is what's happening at your hospital today.</p></div><span class="date-pill" id="todayDate"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue">♙</div><p>Total patients</p><h2 id="statPatients">0</h2><small>Registered records</small></article>
+            <article class="stat-card"><div class="stat-icon purple">⚕</div><p>Doctors</p><h2 id="statDoctors">0</h2><small>Medical professionals</small></article>
+            <article class="stat-card"><div class="stat-icon orange">▣</div><p>Appointments</p><h2 id="statAppointments">0</h2><small>All scheduled visits</small></article>
+            <article class="stat-card"><div class="stat-icon green">＄</div><p>Paid revenue</p><h2 id="statRevenue">৳0</h2><small>From paid bills</small></article>
+          </div>
+          <div class="panel"><div class="panel-head"><div><h3>Recent appointments</h3><p class="muted">Latest patient visits</p></div><button class="btn light" data-go="appointments">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="recentAppointments"><tr><td colspan="5" class="empty">No appointments yet.</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="patientsPage" class="page hidden">
+          <div class="page-tools"><div><h1>Patients</h1><p class="muted">Manage patient information and records.</p></div><button class="btn primary" id="addPatientBtn">＋ Add patient</button></div>
+          <div class="panel"><div class="panel-head"><input id="patientSearch" class="search" placeholder="Search by name, ID or phone..." /></div><div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>Name</th><th>Age / Gender</th><th>Phone</th><th>Blood group</th><th>Action</th></tr></thead><tbody id="patientsTable"></tbody></table></div></div>
+        </section>
+
+        <section id="doctorsPage" class="page hidden">
+          <div class="page-tools"><div><h1>Doctors</h1><p class="muted">Manage doctors and specialties.</p></div><button class="btn primary" id="addDoctorBtn">＋ Add doctor</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>Department</th><th>Phone</th><th>Availability</th><th>Action</th></tr></thead><tbody id="doctorsTable"></tbody></table></div></div>
+        </section>
+
+        <section id="appointmentsPage" class="page hidden">
+          <div class="page-tools"><div><h1>Appointments</h1><p class="muted">Schedule and track patient visits.</p></div><button class="btn primary" id="addAppointmentBtn">＋ New appointment</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div></div>
+        </section>
+
+        <section id="billingPage" class="page hidden">
+          <div class="page-tools"><div><h1>Billing</h1><p class="muted">Create invoices and track payments.</p></div><button class="btn primary" id="addBillBtn">＋ Create bill</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Description</th><th>Amount</th><th>Payment status</th><th>Date</th><th>Action</th></tr></thead><tbody id="billingTable"></tbody></table></div></div>
+        </section>
+
+        <section id="departmentsPage" class="page hidden">
+          <div class="page-tools"><div><h1>Departments</h1><p class="muted">Organize hospital departments.</p></div><button class="btn primary" id="addDepartmentBtn">＋ Add department</button></div>
+          <div id="departmentGrid" class="department-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="record-dialog"><form id="recordForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">CAREPOINT RECORD</p><h2 id="dialogTitle">Add record</h2></div><button type="button" id="closeDialog" class="close-btn">×</button></div><div id="formFields" class="form-grid"></div><p id="formError" class="error"></p><div class="dialog-actions"><button type="button" class="btn light" id="cancelDialog">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
